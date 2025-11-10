@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="signup.css" />
+    <script>
+      function validateForm(event) {
+        let isValid = true;
+
+        // Validate phone number
+        const phoneNumberInput = document.getElementById("phoneno");
+        const phoneNumber = phoneNumberInput.value;
+        const phoneError = document.getElementById("phoneno-error");
+
+        if (!/^\d{10}$/.test(phoneNumber)) {
+          phoneError.textContent =
+            "Phone number must contain exactly 10 digits.";
+          isValid = false;
+        } else {
+          phoneError.textContent = "";
+        }
+
+        // Validate email
+        const emailInput = document.getElementById("email");
+        const email = emailInput.value;
+        const emailError = document.getElementById("email-error");
+
+        if (!/@gmail\.com$/.test(email)) {
+          emailError.textContent = "Email must end with '@gmail.com'.";
+          isValid = false;
+        } else {
+          emailError.textContent = "";
+        }
+
+        // Validate passwords
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirm-password").value;
+        const passwordError = document.getElementById("password-error");
+
+        if (password !== confirmPassword) {
+          passwordError.textContent = "Passwords do not match.";
+          isValid = false;
+        } else {
+          passwordError.textContent = "";
+        }
+
+        if (!isValid) {
+          event.preventDefault();
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <form action="signup.php" method="post" onsubmit="validateForm(event)">
+      <div class="form-container">
+        <button
+          class="cancel-btn"
+          type="button"
+          onclick="window.location.href='login.html';"
+        >
+          ✖
+        </button>
+
+        <h1>User Registration</h1>
+
+        <div class="form-group">
+          <label for="name">First Name:</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="lastname">Last Name (Security Code):</label>
+          <input type="text" id="lastname" name="lastname" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phoneno">Phone No:</label>
+          <input type="text" id="phoneno" name="phoneno" required />
+          <div id="phoneno-error" class="error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="text" id="email" name="email" required />
+          <div id="email-error" class="error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="landmark">Landmark:</label>
+          <input type="text" id="landmark" name="mark" required />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address:</label>
+          <input type="text" id="address" name="address" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password:</label>
+          <input
+            type="password"
+            id="confirm-password"
+            name="confirm-password"
+            required
+          />
+          <div id="password-error" class="error"></div>
+        </div>
+
+        <button type="submit">Register</button>
+
+        <p class="sign-link">
+          Already have an account? <a href="login.html">Login here</a>
+        </p>
+      </div>
+    </form>
+  </body>
+</html>

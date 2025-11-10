@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Recovery</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="forc.css" />
+    <style>
+      .toggle-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .toggle-btn {
+        background: none;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 10px 20px;
+        cursor: pointer;
+        color: #333;
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.3s ease-in-out;
+      }
+      .toggle-btn.active {
+        border-bottom: 2px solid #007bff;
+        color: #007bff;
+      }
+      .error {
+        color: red;
+        font-size: 0.9rem;
+      }
+    </style>
+    <script>
+      function toggleAction(action) {
+        document
+          .getElementById("forgot-password")
+          .classList.toggle("active", action === "forgot");
+        document
+          .getElementById("change-password")
+          .classList.toggle("active", action === "change");
+        document.getElementById("action").value = action;
+
+        if (action === "forgot") {
+          document.getElementById("heading").innerText = "Forgot Password";
+          document.getElementById("description").innerText =
+            "Enter your email to reset your password.";
+        } else {
+          document.getElementById("heading").innerText = "Change Password";
+          document.getElementById("description").innerText =
+            "Enter your email to change your current password.";
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <form method="POST" action="forc.php">
+      <div class="form-container">
+        <button
+          class="cancel-btn"
+          onclick="window.location.href='login.html'; return false;"
+        >
+          ✖
+        </button>
+
+        <div class="toggle-container">
+          <button
+            type="button"
+            id="forgot-password"
+            class="toggle-btn active"
+            onclick="toggleAction('forgot')"
+          >
+            Forgot Password
+          </button>
+          <button
+            type="button"
+            id="change-password"
+            class="toggle-btn"
+            onclick="toggleAction('change')"
+          >
+            Change Password
+          </button>
+        </div>
+
+        <h1 id="heading">Forgot Password</h1>
+        <p id="description">Enter your email to reset your password.</p>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+          <div id="email-error" class="error"></div>
+        </div>
+
+        <input type="hidden" id="action" name="action" value="forgot" />
+        <button type="submit">Proceed</button>
+        <p class="sign-link">
+          Remembered your password? <a href="login.html">Login</a>
+        </p>
+      </div>
+    </form>
+  </body>
+</html>
